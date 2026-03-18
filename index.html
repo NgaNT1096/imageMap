@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Image Map Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">IMAGE MAP PRO</div>
+        <div class="header-actions">
+            <input type="file" id="imageInput" accept="image/*" style="display: none;">
+            <button id="imagePickerBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                Import Image
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div id="editor-container">
+            <div id="canvas-wrapper">
+                <canvas id="mainCanvas"></canvas>
+            </div>
+            <div id="zoom-level">Zoom: 100%</div>
+        </div>
+
+        <aside id="sidebar">
+            <div class="card">
+                <div class="card-title">Drawing Tools</div>
+                <div class="btn-group">
+                    <button id="clearBtn" class="secondary">Clear All</button>
+                    <button id="undoBtn" class="secondary">Undo Point</button>
+                    <button id="resetBtn" class="secondary">Reset View</button>
+                    <button id="closeBtn" disabled>Close Shape</button>
+                </div>
+                <div class="card" style="margin-top: 10px; padding: 10px;">
+                    <div style="display:flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 8px;">
+                        <span style="font-size: 0.7rem; color: var(--text-dim);">Image:</span>
+                        <span id="imagePathLabel" style="font-size: 0.7rem; color: white; opacity: 0.9; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px;">(none)</span>
+                    </div>
+                    <label style="font-size: 0.7rem; color: var(--text-dim); display: block; margin-bottom: 5px;">Image URL/Path (used in generated code):</label>
+                    <input type="text" id="imageSrcInput" placeholder="C:\Users\...\image.jpg" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border); color: white; border-radius: 4px; padding: 4px 8px; width: 100%; font-size: 0.75rem; margin-bottom: 8px;">
+                    <button id="importImageBtn" class="secondary" style="font-size: 0.75rem; width: 100%;">Import Image</button>
+                </div>
+                <div class="card" style="margin-top: 10px; padding: 10px;">
+                    <label style="font-size: 0.7rem; color: var(--text-dim); display: block; margin-bottom: 5px;">Project Name:</label>
+                    <input type="text" id="projectNameInput" placeholder="my-project" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border); color: white; border-radius: 4px; padding: 4px 8px; width: 100%; font-size: 0.75rem; margin-bottom: 10px;">
+                </div>
+                <div class="btn-group" style="margin-top: 10px;">
+                    <button id="saveProjectBtn" class="secondary" title="Save to local file" style="font-size: 0.75rem;">Save File</button>
+                    <button id="openProjectBtn" class="secondary" title="Open local file" style="font-size: 0.75rem;">Open File</button>
+                    <input type="file" id="projectInput" accept=".json" style="display: none;">
+                </div>
+                <p class="helper-text" style="margin-top: 1rem;">
+                    • Click to add points<br>
+                    • Drag with Right Click to Pan<br>
+                    • Scroll to Zoom
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Generated Code</div>
+                <textarea id="outputCode" placeholder="Generated <map> code will appear here..."></textarea>
+                <div class="btn-group" style="margin-top: 1rem;">
+                    <button id="copyBtn" class="secondary">Copy Code</button>
+                    <button id="importBtn">Import Code</button>
+                </div>
+            </div>
+
+            <div class="card" id="areas-card">
+                <div class="card-title">Active Regions</div>
+                <div id="areasList">
+                    <!-- Regions will be listed here -->
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- App Modal (replaces alert/confirm) -->
+    <div id="appModal" class="modal">
+        <div class="modal-content glass app-modal">
+            <div class="modal-header">
+                <h3 id="appModalTitle">Notice</h3>
+                <span class="close-modal" id="appModalClose">&times;</span>
+            </div>
+            <div id="appModalBody" class="app-modal-body"></div>
+            <div id="appModalActions" class="app-modal-actions"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
